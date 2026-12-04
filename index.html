@@ -233,6 +233,80 @@
                         </div>
                     </div>
                 </div>
+                <!-- RIWAYAT PENDIDIKAN -->
+<section id="pendidikan" class="container mt-4 mb-4">
+
+  <h3 class="mb-3">Riwayat Pendidikan</h3>
+
+  <div class="card shadow-sm mb-4 p-3">
+    <h5>Tambah Riwayat Pendidikan</h5>
+
+    <form id="formPendidikan">
+
+      <input type="hidden" id="editIndex">
+
+      <div class="mb-3">
+        <label>Nama Sekolah / Kampus</label>
+        <input type="text" id="sekolah"
+          class="form-control"
+          placeholder="Nama sekolah"
+          required>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label>Tahun Masuk</label>
+          <input type="number" id="masuk"
+            class="form-control"
+            placeholder="2011"
+            required>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Tahun Lulus</label>
+          <input type="text" id="lulus"
+            class="form-control"
+            placeholder="2017 / Sekarang"
+            required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label>Keterangan</label>
+        <input type="text" id="keterangan"
+          class="form-control"
+          placeholder="Lulus / Mahasiswa Aktif">
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        Simpan Pendidikan
+      </button>
+
+      <button type="reset" class="btn btn-secondary">
+        Batal
+      </button>
+
+    </form>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead class="table-info">
+        <tr>
+          <th>No</th>
+          <th>Nama Sekolah</th>
+          <th>Tahun Masuk</th>
+          <th>Tahun Lulus</th>
+          <th>Keterangan</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+
+      <tbody id="daftarPendidikan"></tbody>
+    </table>
+  </div>
+
+</section>
 
                 <!-- 3. FITUR BOOTSTRAP: COLLAPSIBLE (Accordion Keterampilan & Pengalaman) -->
                 <div id="collapsible-info" class="card border-0 shadow-sm mb-4">
@@ -326,26 +400,26 @@
                             </div>
                             <div class="carousel-inner">
                                 <div class="carousel-item active">
-                                  <img src="foto proyek.jpeg" class="d-block w-100" alt="Proyek 1 - Website CV">
+                                  <img src="bostrab.jpeg" class="d-block w-100" alt="Proyek 1 - Website CV">
                                     <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
                                         <h5>Proyek 1: Dashboard Portofolio CV</h5>
                                         <p>Membuat website sederhana dan responsif dengan HTML, CSS, JS, Bootstrap, dan jQuery[cite: 2].</p>
                                     </div>
                                 </div>
                                 <div class="carousel-item">
-                                    <img src="https://via.placeholder.com/900x320/198754/ffffff?text=Proyek+2:+Sistem+Informasi+MySQL" class="d-block w-100" alt="Proyek 2">
+                                    <img src="mie.jpeg"class="d-block w-100" alt="Proyek 1 - Website CV">
                                     <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
-                                        <h5>Proyek 2: Proyek Kelompok Sistem Informasi</h5>
-                                        <p>Implementasi manajemen database menggunakan MySQL dan PHP[cite: 2].</p>
+                                        <h5>Proyek 2:  website</h5>
+                                        <p>Membuat website sederhana tentang aplikasi penjualan mie purple.</p>
                                     </div>
                                 </div>
                                 <div class="carousel-item">
-                                    <img src="https://via.placeholder.com/900x320/495057/ffffff?text=Proyek+3:+Desain+UI/UX+Figma" class="d-block w-100" alt="Proyek 3">
+                                    <img src="kipas otomatis.jpeg" class="d-block w-100" alt="Proyek 3">
                                     <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
-                                        <h5>Proyek 3: Perancangan Desain Aplikasi</h5>
-                                        <p>Membuat wireframe dan prototipe antarmuka pengguna dengan Figma.</p>
+                                        <h5>Proyek 3: Projek IoT</h5>
+                                        <p>Membuat projek smart kipas.</p>
                                     </div>
-                                </div>
+                               
                             </div>
                             <button class="carousel-control-prev" type="button" data-bs-target="#carouselProyek" data-bs-slide="prev">
                                 <span class="carousel-control-prev-icon"></span>
@@ -403,7 +477,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Script Animasi jQuery -->
-    <script>
+jjjj    <script>
         $(document).ready(function() {
             // 1. Efek Fade In saat halaman pertama kali dibuka
             $("#statsContainer").hide().fadeIn(1000);
@@ -422,6 +496,117 @@
                 $("#aboutBox").hide(400);
             });
         });
-    </script>
+    
+    let pendidikan = JSON.parse(
+  localStorage.getItem("riwayatPendidikan")
+) || [
+  {
+    sekolah: "SDN 3 Budiharja",
+    masuk: "2011",
+    lulus: "2017",
+    keterangan: "Lulus"
+  },
+  {
+    sekolah: "SMP-T Manahijul Huda",
+    masuk: "2019",
+    lulus: "2021",
+    keterangan: "Lulus"
+  },
+  {
+    sekolah: "SMA-T Manahijul Huda",
+    masuk: "2022",
+    lulus: "2024",
+    keterangan: "Lulus"
+  },
+  {
+    sekolah: "Politeknik Manahijul Huda",
+    masuk: "2025",
+    lulus: "Sekarang",
+    keterangan: "Mahasiswa Aktif"
+  }
+];
+
+function tampilkanPendidikan() {
+  const tabel = document.getElementById("daftarPendidikan");
+  tabel.innerHTML = "";
+
+  pendidikan.forEach((data, index) => {
+    tabel.innerHTML += `
+      <tr>
+        <td>${index + 1}</td><td>${data.sekolah}</td>
+        <td>${data.masuk}</td>
+        <td>${data.lulus}</td>
+        <td>${data.keterangan}</td>
+        <td>
+          <button class="btn btn-warning btn-sm"
+            onclick="editPendidikan(${index})">
+            Edit
+          </button>
+
+          <button class="btn btn-danger btn-sm"
+            onclick="hapusPendidikan(${index})">
+            Hapus
+          </button>
+        </td>
+      </tr>
+    `;
+    });
+  localStorage.setItem(
+    "riwayatPendidikan",
+    JSON.stringi(pendidikan)
+  );
+    }
+// TAMBAH DAN SIMPAN
+document.getElementById("formPendidikan")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const index = document.getElementById("editIndex").value;
+
+  const data = {
+    sekolah: document.getElementById("sekolah").value,
+    masuk: document.getElementById("masuk").value,
+    lulus: document.getElementById("lulus").value,
+    keterangan: document.getElementById("keterangan").value
+  };
+
+  if (index === "") {
+    pendidikan.push(data);
+  } else {
+    pendidikan[index] = data;
+  }
+
+  this.reset();
+  document.getElementById("editIndex").value = "";
+
+  tampilkanPendidikan();
+});
+
+// EDIT DATA
+function editPendidikan(index) {
+  const data = pendidikan[index];
+
+  document.getElementById("sekolah").value = data.sekolah;
+  document.getElementById("masuk").value = data.masuk;
+  document.getElementById("lulus").value = data.lulus;
+  document.getElementById("keterangan").value = data.keterangan;
+  document.getElementById("editIndex").value = index;
+
+  document.getElementById("pendidikan").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// HAPUS DATA
+function hapusPendidikan(index) {
+  if (confirm("Yakin ingin menghapus riwayat ini?")) {H
+    pendidikan.splice(index, 1);
+    tampilkanPendidikan();
+  }
+}
+// TAMPILKAN DATA
+tampilkanPendidikan();
+</script>
+
 </body>
 </html>
